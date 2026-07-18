@@ -1,5 +1,17 @@
 import { z } from 'zod';
 
+export type UserRole = 'admin' | 'designer' | 'client';
+
+export interface User {
+  id: string;
+  email: string;
+  displayName: string;
+  role: UserRole;
+  companyId: string;
+  photoURL?: string;
+  createdAt: Date;
+}
+
 // Client Schema
 export const ClientSchema = z.object({
   id: z.string(),
@@ -23,8 +35,8 @@ export const ProjectSchema = z.object({
   clientId: z.string(),
   name: z.string(),
   type: z.enum(['living', 'kitchen', 'bedroom', 'bathroom', 'office', 'full_house']),
-  area: z.number(),
-  style: z.string(),
+  areaM2: z.number(),
+  selectedStyle: z.string(),
   budget: z.number(),
   startDate: z.date(),
   endDate: z.date().optional(),
@@ -33,5 +45,3 @@ export const ProjectSchema = z.object({
 });
 
 export type Project = z.infer<typeof ProjectSchema>;
-
-// Add more schemas as we build modules (Quote, Gallery, Appointment, etc.)
